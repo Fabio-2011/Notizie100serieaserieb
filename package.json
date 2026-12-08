@@ -1,17 +1,9 @@
 {
-  "name": "football-news-collector",
-  "version": "3.2.0",
-  "private": true,
+  "name": "notizie100serieaserieb",
+  "version": "3.3.0",
   "type": "module",
-  "engines": {
-    "node": ">=20"
-  },
-  "scripts": {
-    "start": "node api/local.js"
-  },
   "dependencies": {
-    "@mozilla/readability": "^0.6.0",
-    "jsdom": "^26.1.0",
-    "rss-parser": "^3.13.0"
+    "@mozilla/readability": "^0.5.0",
+    "linkedom": "^0.18.5"
   }
 }
