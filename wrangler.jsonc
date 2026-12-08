@@ -2,5 +2,8 @@
   "name": "notizie100serieaserieb",
   "main": "worker.js",
   "compatibility_date": "2026-12-08",
-  "compatibility_flags": ["nodejs_compat"]
+  "compatibility_flags": ["nodejs_compat"],
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  }
 }
