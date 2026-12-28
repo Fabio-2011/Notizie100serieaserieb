@@ -2,7 +2,7 @@ name: Aggiorna notizie
 
 on:
   schedule:
-    - cron: "7,27,47 * * * *"   # ogni 20 minuti, tutto il giorno
+        - cron: "7,22,37,52 * * * *"   # ogni 15 minuti
   workflow_dispatch:
     inputs:
       nuovo_archivio:
