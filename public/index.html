@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notizie Serie A e Serie B</title>
+<style>
+  :root { color-scheme: light dark }
+  body { font-family: system-ui, sans-serif; max-width: 700px; margin: auto; padding: 16px }
+  article { padding: 12px 0; border-bottom: 1px solid #8884 }
+  small { opacity: .7 }
+</style>
+<h1>Notizie Serie A e Serie B</h1>
+<small id="stato">Caricamento…</small>
+<main id="lista"></main>
+<script>
+  const data = (d) => d ? new Date(d).toLocaleString("it-IT") : "";
+  const crea = (tag, testo) => Object.assign(document.createElement(tag), { textContent: testo || "" });
+  async function carica() {
+    try {
+      const j = await (await fetch("news.json", { cache: "no-store" })).json();
+      stato.textContent = "Aggiornato: " + data(j.aggiornatoIl);
+      lista.replaceChildren(...j.news.map((n) => {
+        const art = crea("article"), titolo = crea("h3"), link = crea("a", n.title);
+        if (/^https?:/.test(n.url)) link.href = n.url;
+        titolo.append(link);
+        art.append(titolo, crea("small", n.fonte + " · " + data(n.publishedAt)), crea("p", n.excerpt));
+        return art;
+      }));
+    } catch { stato.textContent = "Notizie non ancora disponibili."; }
+  }
+  carica();
+  setInterval(carica, 5 * 60 * 1000);
+</script>
+</html>
