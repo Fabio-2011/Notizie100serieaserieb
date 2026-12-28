@@ -27,10 +27,15 @@ const nuove = fresh.map((n) => ({
   fonte: n.source,
   publishedAt: n.publishedAt,
   excerpt: n.excerpt,
+  immagine: n.image || null,
   trovataIl: adesso,
 }));
 
+// Recupera l'immagine anche per le notizie già in archivio
+const immagini = new Map(raccolta.news.map((n) => [n.url, n.image]));
+
 const news = [...nuove, ...archivio]
+  .map((n) => ({ ...n, immagine: n.immagine || immagini.get(n.url) || null }))
   .filter((n) => isArticleUrl(n.url, n.sourceId)) // toglie anche le vecchie pagine non valide
   .slice(0, MAX_ARCHIVIO);
 
