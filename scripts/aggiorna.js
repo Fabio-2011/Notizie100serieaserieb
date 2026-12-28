@@ -1,6 +1,7 @@
 import { writeFile, mkdir } from "node:fs/promises";
 import { collectNews } from "../lib/collector.js";
 import { deduplicateNews } from "../lib/deduplicator.js";
+import { isArticleUrl } from "../lib/sources.js";
 
 const MAX_ARCHIVIO = 500;
 
@@ -29,7 +30,9 @@ const nuove = fresh.map((n) => ({
   trovataIl: adesso,
 }));
 
-const news = [...nuove, ...archivio].slice(0, MAX_ARCHIVIO);
+const news = [...nuove, ...archivio]
+  .filter((n) => isArticleUrl(n.url, n.sourceId)) // toglie anche le vecchie pagine non valide
+  .slice(0, MAX_ARCHIVIO);
 
 await mkdir("public", { recursive: true });
 await writeFile(
