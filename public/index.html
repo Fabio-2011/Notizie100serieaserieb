@@ -24,6 +24,8 @@
         if (/^https?:/.test(n.url)) link.href = n.url;
         titolo.append(link);
         art.append(titolo, crea("small", n.fonte + " · " + data(n.publishedAt)), crea("p", n.excerpt));
+        if (/^https?:/.test(n.immagine)) art.prepend(Object.assign(document.createElement("img"),
+          { src: n.immagine, alt: "", loading: "lazy", style: "max-width:100%" }));
         return art;
       }));
     } catch { stato.textContent = "Notizie non ancora disponibili."; }
